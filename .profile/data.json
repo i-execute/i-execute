@@ -1,5 +1,5 @@
 {
- "key": "ecb74991",
+ "key": "849fba30",
  "stars": 31,
  "contributions": 781,
  "repos": 17,
@@ -138,9 +138,13 @@
    {
     "c": 2,
     "day": 21,
-    "today": true
+    "today": false
    },
-   null
+   {
+    "c": 0,
+    "day": 22,
+    "today": true
+   }
   ]
  ],
  "streak": {
