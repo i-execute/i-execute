@@ -1,5 +1,5 @@
 {
- "key": "f0cdb5c7",
+ "key": "dbe8f008",
  "stars": 31,
  "contributions": 805,
  "repos": 18,
@@ -171,7 +171,7 @@
    "url": "https://github.com/i-execute/Feroku",
    "text": "Heroku on telethon without backdoors and shitcode",
    "fork": true,
-   "stars": 1,
+   "stars": 2,
    "language": "Python",
    "topics": []
   },
