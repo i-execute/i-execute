@@ -1,7 +1,7 @@
 {
- "key": "dbe8f008",
+ "key": "2a268f08",
  "stars": 31,
- "contributions": 805,
+ "contributions": 804,
  "repos": 18,
  "followers": 10,
  "languages": [
@@ -138,9 +138,13 @@
    {
     "c": 0,
     "day": 28,
-    "today": true
+    "today": false
    },
-   null
+   {
+    "c": 0,
+    "day": 29,
+    "today": true
+   }
   ]
  ],
  "streak": {
