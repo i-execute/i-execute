@@ -1,37 +1,37 @@
 {
- "key": "db10e35a",
+ "key": "53e67e1",
  "stars": 32,
- "contributions": 913,
+ "contributions": 925,
  "repos": 19,
  "followers": 9,
  "languages": [
   [
    "Python",
-   75185289
+   75495145
   ],
   [
    "TypeScript",
    14130375
   ],
   [
-   "Go",
-   6839349
+   "JavaScript",
+   8603212
   ],
   [
-   "JavaScript",
-   3353197
+   "Go",
+   6839349
   ],
   [
    "TeX",
    434491
   ],
   [
-   "HTML",
-   165919
+   "CSS",
+   198936
   ],
   [
-   "BibTeX Style",
-   156480
+   "HTML",
+   170956
   ]
  ],
  "days": [
@@ -111,11 +111,15 @@
   ],
   [
    {
-    "c": 0,
+    "c": 12,
     "day": 7,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 8,
     "today": true
    },
-   null,
    null,
    null,
    null,
@@ -124,7 +128,7 @@
   ]
  ],
  "streak": {
-  "current": 8,
+  "current": 9,
   "longest": 32
  },
  "pins": [
