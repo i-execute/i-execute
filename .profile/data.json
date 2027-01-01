@@ -1,13 +1,13 @@
 {
- "key": "becf521b",
+ "key": "dbffecba",
  "stars": 33,
- "contributions": 1189,
+ "contributions": 1200,
  "repos": 21,
  "followers": 9,
  "languages": [
   [
    "Python",
-   78072027
+   78072897
   ],
   [
    "TypeScript",
@@ -15,7 +15,7 @@
   ],
   [
    "JavaScript",
-   8445527
+   8452631
   ],
   [
    "Go",
@@ -126,11 +126,15 @@
     "today": false
    },
    {
-    "c": 13,
+    "c": 24,
     "day": 31,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 1,
     "today": true
    },
-   null,
    null,
    null
   ]
