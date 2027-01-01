@@ -61,7 +61,7 @@ function link(theme, key, title) {
   };
   const arrow="M225 34l12-12m-12 0h12v12";
   const end=`<path d="${arrow}" fill="none" stroke="${fg}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="264" height="56" viewBox="0 0 264 56" role="img" aria-label="${title}" font-family="Arial,sans-serif" font-size="19" font-weight="600"><title>${title}</title>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="264" height="56" viewBox="0 0 264 56" role="img" aria-label="${title}" font-family="Arial,sans-serif" font-size="18" font-weight="600"><title>${title}</title>
     <rect x=".5" y=".5" width="263" height="55" rx="18" fill="${bg}" stroke="${border}"/>
     <circle cx="30" cy="28" r="20" fill="${accent}" opacity=".14"/>
     <path transform="translate(16.8 14.8) scale(1.1)" d="${icons[key]}" fill="none" stroke="${fg}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -83,14 +83,14 @@ function hero(theme, original) {
   const chips = profile.hero.chips.flatMap(item => item.label.split(" · "));
   let x = 28;
   const tags = chips.map((label,i)=>{
-    const width = Math.ceil(label.length*8.6)+29;
+    const width = Math.ceil(label.length*9)+29;
     const fill = i ? (dark ? "#202c5c" : "#eef0ff") : (dark ? "#5862ac" : "#b3befb");
-    const tag = `<rect x="${x}" y="156" width="${width}" height="31" rx="11" fill="${fill}"/><text x="${x+width/2}" y="177" text-anchor="middle" font-size="15" font-weight="600" fill="${dark?"#e6e5ff":"#30335a"}">${esc(label)}</text>`;
+    const tag = `<rect x="${x}" y="156" width="${width}" height="32" rx="12" fill="${fill}"/><text x="${x+width/2}" y="177" text-anchor="middle" font-size="16" font-weight="600" fill="${dark?"#e6e5ff":"#30335a"}">${esc(label)}</text>`;
     x+=width+8;
     return tag;
   }).join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="216" viewBox="0 0 840 216" role="img" aria-label="${name}" font-family="G,Arial,sans-serif">
-<title>${name}</title><style>${font}
+<title>${name}</title><style>${font}text{font-variation-settings:'ROND' 100}
 @keyframes rotate{to{transform:rotate(360deg)}}
 .spin{animation:rotate 16s linear infinite}.spin-r{animation:rotate 8s linear infinite reverse}
 @media(prefers-reduced-motion:reduce){.spin,.spin-r{animation:none}}</style>
@@ -98,7 +98,7 @@ function hero(theme, original) {
 <clipPath id="avatar"><rect x="30" y="28" width="114" height="114" rx="34"/></clipPath>
 ${avatar ? `<image href="${avatar}" x="30" y="28" width="114" height="114" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatar)"/>` : `<text x="43" y="100" fill="${primary}" font-size="58">EF</text>`}
 <text x="170" y="82" font-size="56" font-weight="700" fill="${dark?"#f0eaff":"#3e3887"}">${name}</text>
-<text x="172" y="121" fill="${fg}" font-size="22" font-weight="500">${esc(profile.hero.subtitle)}</text>
+<text x="172" y="121" fill="${fg}" font-size="23" font-weight="500">${esc(profile.hero.subtitle)}</text>
 ${tags}
 ${mechanism(711,107,56,[216,36],{primary,secondary,tertiary},true)}
 ${sparkle(711,107,12,primary)+sparkle(780,49,18,secondary)+sparkle(801,68,8,primary)+sparkle(637,157,14,primary)+sparkle(622,178,6,secondary)}
@@ -136,7 +136,7 @@ function enlarge(svg,file) {
   if(svg.includes('data-layout="readable"')) return svg;
   const project=file.startsWith("project-");
   const sizes=project ? {12:14,13:16,16:19,18:20,26:29} :
-    {12:16,13:16,14:17,16:19,17:20,18:21,20:24,24:30,34:38};
+    {12:16,13:16,14:17,16:19,17:20,18:21,20:22,24:30,34:38};
   let result=svg.replace("<svg ", '<svg data-layout="readable" ')
     .replace(/font-size:(\d+)px/g,(_,size)=>`font-size:${sizes[size] || size}px`)
     .replace(/translate\(37.0 57.0\) scale\(0.0229\)/g,"translate(34 60) scale(0.0292)")
@@ -166,7 +166,7 @@ for(const file of fs.readdirSync("storage")){
   if(!/^(about|stack|stats|streak|project-.*)-(light|dark)\.svg$/.test(file)) continue;
   const path = "storage/"+file;
   const svg = fs.readFileSync(path,"utf8");
-  const tinted = enlarge(svg,file).replace(/(<rect\b[^>]*?fill=")(#[0-9a-f]{6})"/g,
+  const tinted = enlarge(svg,file).replaceAll("font-size:24px","font-size:22px").replace(/(<rect\b[^>]*?fill=")(#[0-9a-f]{6})"/g,
     (match,prefix,color)=>surfaces[color] ? prefix+surfaces[color]+'"' : match);
   if(tinted!==svg) fs.writeFileSync(path,tinted);
 }
