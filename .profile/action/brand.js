@@ -114,7 +114,7 @@ const buttons = [
 ];
 function picture(key,title,width,render) {
   function save(theme) {
-    const file = `storage/${key}-${theme}.svg`;
+    const file = `Storage/Readme/${key}-${theme}.svg`;
     const svg = render(theme,file);
     fs.writeFileSync(file,svg);
     return file+"?v="+createHash("sha256").update(svg).digest("hex").slice(0,12);
@@ -127,9 +127,9 @@ const nav = buttons.map(([key,title,url],i)=>{
   return (i===2?"<br>":"")+`<a href="${esc(url)}">${image}</a>`;
 }).join(" ");
 const parts = fs.readFileSync("README.md","utf8").split("\n\n");
-const output = parts.filter(part=>!part.includes("storage/forge-dark.svg")).map(part=>{
-  if(part.includes("storage/hero-dark.svg")) return header;
-  if(part.includes("storage/social-1-dark.svg")) return nav;
+const output = parts.filter(part=>!part.includes("Storage/Readme/forge-dark.svg")).map(part=>{
+  if(part.includes("Storage/Readme/hero-dark.svg")) return header;
+  if(part.includes("Storage/Readme/social-1-dark.svg")) return nav;
   return part.replaceAll('width="100%"','width="840"');
 });
 function enlarge(svg,file) {
@@ -162,9 +162,9 @@ const surfaces = {
   "#1b1b21":"#1c2041", "#29292f":"#29315c", "#46464f":"#5964a3",
   "#f5f2fa":"#d4d8f6", "#eae7ef":"#c1c9f1", "#c7c5d0":"#909cd5"
 };
-for(const file of fs.readdirSync("storage")){
+for(const file of fs.readdirSync("Storage/Readme")){
   if(!/^(about|stack|stats|streak|project-.*)-(light|dark)\.svg$/.test(file)) continue;
-  const path = "storage/"+file;
+  const path = "Storage/Readme/"+file;
   const svg = fs.readFileSync(path,"utf8");
   const tinted = enlarge(svg,file).replaceAll("font-size:24px","font-size:22px").replace(/(<rect\b[^>]*?fill=")(#[0-9a-f]{6})"/g,
     (match,prefix,color)=>surfaces[color] ? prefix+surfaces[color]+'"' : match);
@@ -176,7 +176,7 @@ if(heroIndex >= 0){
     .replace('width="512" height="512"', 'x="22" y="20" width="104" height="104"');
   const banner = picture("forge","Execute Forge · Selected projects",840,theme=>{
     const dark = theme==="dark";
-    const font = fs.readFileSync("storage/hero-"+theme+".svg","utf8").match(/@font-face\{[^}]+\}/)[0];
+    const font = fs.readFileSync("Storage/Readme/hero-"+theme+".svg","utf8").match(/@font-face\{[^}]+\}/)[0];
     const accent = dark ? "#f0eaff" : "#3e3887";
     return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="144" viewBox="0 0 840 144" font-family="G,Arial,sans-serif" role="img" aria-label="Execute Forge">
 <title>Execute Forge</title><style>${font}</style>
